@@ -20,15 +20,14 @@ A **production-grade AWS infrastructure** built using **Terraform modules**, des
 
 **Traffic Flow**:
 
-1. Users access the application via **Route 53** (DNS)
-2. Traffic reaches the **Application Load Balancer** in public subnets
-3. ALB forwards requests to **EC2 instances** in private subnets (Auto Scaling Group)
-4. Application instances access:
+1. Users access the application via Application Load Balancer in public subnets
+2. ALB forwards requests to **EC2 instances** in private subnets (Auto Scaling Group)
+3. Application instances access:
    - **RDS MySQL** in private subnets
    - Internet via **NAT Gateway** (for updates, package installs)
-5. **Bastion Host** in a public subnet provides secure SSH access to private EC2 instances
+4. **Bastion Host** in a public subnet provides secure SSH access to private EC2 instances
 
-> 📷 Architecture diagrams are available in the `diagrams/` directory.
+![Architecture Diagram](/architecture/diagram.png)
 
 ---
 
